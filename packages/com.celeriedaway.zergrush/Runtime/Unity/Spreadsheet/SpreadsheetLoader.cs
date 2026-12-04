@@ -146,10 +146,9 @@ namespace ZergRush
             DirectoryInfo directoryInfo =
                 Directory.CreateDirectory(pathToConfigs);
 
-            foreach (var file in directoryInfo.GetFiles())
+            // Clear downloaded tables while preserving documentation and Unity asset metadata.
+            foreach (var file in directoryInfo.EnumerateFiles("*.csv", SearchOption.AllDirectories))
                 file.Delete();
-            foreach (var dir in directoryInfo.GetDirectories())
-                dir.Delete(true);
 
             var count = googleConfig.Sum(sheet => sheet.pages.Count) + atlassianConfig.Count;
             var part = 1f / count;

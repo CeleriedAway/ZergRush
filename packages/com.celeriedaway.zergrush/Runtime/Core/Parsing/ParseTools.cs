@@ -66,10 +66,10 @@ public static class ParseTools
 
     public static int ParseIntStrict(this string str)
     {
-        str = str.Replace('@', '-');
-        if (str.Length > 0)
-            str = str.Replace("%", "");
-        if (string.IsNullOrEmpty(str) || !int.TryParse(str, out var i))
+        var normalized = str?.Replace('@', '-').Replace("%", "");
+        // Sheet exports can display integers as 75.00; reject any nonzero fractional part.
+        if (!int.TryParse(normalized, NumberStyles.Integer | NumberStyles.AllowDecimalPoint,
+                CultureInfo.InvariantCulture, out var i))
             throw new ZergRushException($"can't parse int from string\"{str}\"");
         return i;
     }
